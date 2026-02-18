@@ -1,0 +1,26 @@
+<nav class="nav">
+  <div class="container inner">
+    <a class="brand" routerLink="/matches">
+      <div class="logo">🎾</div>
+      <div>PadelPoint</div>
+    </a>
+
+    <div class="right">
+      <div class="links" *ngIf="(user$ | async) as user; else loggedOut">
+        <a routerLink="/matches" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Partidos</a>
+        <a routerLink="/matches/new" routerLinkActive="active">Crear partido</a>
+
+        <div class="user">
+          <span class="hello">Hola, <b>{{ user }}</b></span>
+          <button class="logout" (click)="logout()">Salir</button>
+        </div>
+      </div>
+
+      <ng-template #loggedOut>
+        <div class="links">
+          <a routerLink="/login" routerLinkActive="active">Login</a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</nav>

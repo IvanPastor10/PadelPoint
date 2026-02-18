@@ -1,1 +1,99 @@
-/* You can add global styles to this file, and also import other style files */
+:root{
+  /* Fondo (más oscuro y cálido, muy diferente al anterior) */
+  --bg0: #070a09;
+  --bg1: #0b1210;
+  --bg2: #0f1916;
+
+  /* Glass */
+  --glass: rgba(255,255,255,.06);
+  --glass2: rgba(255,255,255,.09);
+  --stroke: rgba(255,255,255,.12);
+
+  /* Texto */
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(230,240,235,.72);
+  --muted2: rgba(230,240,235,.55);
+
+  /* Marca (tema Forest + Gold) */
+  --brand1: #19c37d;  /* verde esmeralda */
+  --brand2: #f2c14e;  /* dorado */
+  --brand3: #e06c4d;  /* cobre (acento secundario) */
+
+  /* Estados (SIEMPRE con colores distintos) */
+  --open: #19c37d;     /* verde */
+  --full: #f2c14e;     /* dorado */
+  --cancel: #ff5a7a;   /* rojo/rosa */
+  --finished: #a6b1ad; /* gris */
+
+  --r: 18px;
+
+  --shadow: 0 18px 60px rgba(0,0,0,.48);
+  --shadow2: 0 10px 30px rgba(0,0,0,.38);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+
+  /* Fondo muy diferente: verdes oscuros + dorado suave */
+  background:
+    radial-gradient(900px 600px at 12% 0%, rgba(25,195,125,.16), transparent 55%),
+    radial-gradient(900px 600px at 88% 12%, rgba(242,193,78,.14), transparent 55%),
+    radial-gradient(900px 600px at 70% 95%, rgba(224,108,77,.12), transparent 55%),
+    linear-gradient(180deg, var(--bg0) 0%, var(--bg2) 60%, var(--bg0) 100%);
+}
+
+a{ color: inherit; text-decoration:none; }
+
+.container{
+  width:min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Superficie glass */
+.card{
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: var(--r);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow2);
+}
+
+/* Botón global (si lo usas) */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(135deg, rgba(25,195,125,.95), rgba(242,193,78,.92));
+  color: #0a0f0d;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+  box-shadow: 0 14px 38px rgba(25,195,125,.12);
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+.btn:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
+
+/* Inputs globales */
+.input, select, textarea{
+  width:100%;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  outline: none;
+  background: rgba(7, 10, 9, .55);
+  color: var(--text);
+}
+textarea{ min-height: 110px; resize: vertical; }
+.input::placeholder, textarea::placeholder{ color: rgba(230,240,235,.35); }
+
+.kicker{ color: var(--muted2); font-size: 13px; }
+.h1{ font-size: 40px; margin: 0; letter-spacing: .2px; }
+.h2{ font-size: 22px; margin: 0; }

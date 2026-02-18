@@ -1,0 +1,113 @@
+<section class="page">
+  <header class="head">
+    <div>
+      <h1>{{ isEdit ? 'Editar partido' : 'Crear partido' }}</h1>
+      <p class="sub">
+        {{ isEdit ? 'Actualiza los datos y guarda cambios.' : 'Rellena los datos y se añadirá al listado.' }}
+      </p>
+    </div>
+
+    <a class="ghost" routerLink="/matches">← Volver</a>
+  </header>
+
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <label class="field">
+          <span>Título</span>
+          <input type="text" formControlName="title" placeholder="Ej: Americano afterclass">
+          <small *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+            Mínimo 4 caracteres
+          </small>
+        </label>
+
+        <label class="field">
+          <span>Club</span>
+          <input type="text" formControlName="club" placeholder="Ej: Padel District">
+          <small *ngIf="form.get('club')?.touched && form.get('club')?.invalid">
+            Obligatorio
+          </small>
+        </label>
+
+        <label class="field">
+          <span>Ciudad (opcional)</span>
+          <input type="text" formControlName="city" placeholder="Ej: Sevilla">
+        </label>
+
+        <label class="field">
+          <span>Pista (opcional)</span>
+          <input type="text" formControlName="court" placeholder="Ej: Pista 2">
+        </label>
+
+        <label class="field">
+          <span>Nivel (1–5)</span>
+          <select formControlName="level">
+            <option [ngValue]="1">1 (iniciación)</option>
+            <option [ngValue]="2">2</option>
+            <option [ngValue]="3">3</option>
+            <option [ngValue]="4">4</option>
+            <option [ngValue]="5">5 (alto)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Fecha y hora</span>
+          <input type="datetime-local" formControlName="dateTime">
+          <small *ngIf="form.get('dateTime')?.touched && form.get('dateTime')?.invalid">
+            Obligatorio
+          </small>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Jugadores</h2>
+
+      <div class="grid players">
+        <label class="field">
+          <span>Host</span>
+          <input type="text" formControlName="host" placeholder="Tu nombre">
+        </label>
+
+        <label class="field">
+          <span>Pareja A1 (creador)</span>
+          <!-- Está en el form, pero en creación está disabled desde TS -->
+          <input type="text" formControlName="pairA1" placeholder="Creador del partido">
+          <small *ngIf="form.get('pairA1')?.touched && form.get('pairA1')?.invalid">
+            Obligatorio
+          </small>
+        </label>
+
+        <label class="field">
+          <span>Pareja A2</span>
+          <input type="text" formControlName="pairA2" placeholder="Nombre">
+        </label>
+
+        <label class="field">
+          <span>Rival B1</span>
+          <input type="text" formControlName="pairB1" placeholder="Nombre">
+        </label>
+
+        <label class="field">
+          <span>Rival B2</span>
+          <input type="text" formControlName="pairB2" placeholder="Nombre">
+        </label>
+      </div>
+
+      <label class="field full">
+        <span>Notas (opcional)</span>
+        <textarea rows="3" formControlName="notes" placeholder="Ej: bolas nuevas, llegar 15 min antes…"></textarea>
+      </label>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <div class="actions">
+        <button class="btn" type="submit" [disabled]="saving">
+          {{ saving ? 'Guardando…' : (isEdit ? 'Guardar cambios' : 'Guardar partido') }}
+        </button>
+
+        <a class="ghost" routerLink="/matches">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</section>

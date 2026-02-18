@@ -1,0 +1,127 @@
+<section class="page" *ngIf="!loading; else loadingTpl">
+  <div *ngIf="match; else notFoundTpl" class="card">
+    <header class="head">
+      <div>
+        <p class="kicker">Detalle del partido</p>
+        <h1>{{ match.title }}</h1>
+        <p class="sub">{{ match.club }} · {{ match.city }} · {{ match.court }}</p>
+        <p class="owner">Creado por <b>{{ match.createdBy }}</b> · {{ match.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+
+      <div class="actions">
+        <a class="ghost" routerLink="/matches">← Volver</a>
+
+        <a class="ghost" *ngIf="canManage" [routerLink]="['/matches', match.id, 'edit']">Editar</a>
+
+        <button class="danger" *ngIf="canManage" (click)="remove()" [disabled]="deleting">
+          {{ deleting ? 'Eliminando…' : 'Eliminar' }}
+        </button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="info">
+        <span>Fecha</span>
+        <b>{{ match.dateTime | date:'dd/MM/yyyy HH:mm' }}</b>
+      </div>
+
+      <div class="info">
+        <span>Nivel</span>
+        <b>{{ match.level }}</b>
+      </div>
+
+      <div class="info">
+        <span>Estado</span>
+
+        <div class="statusRow">
+          <b class="status"
+             [class.open]="match.status==='OPEN'"
+             [class.full]="match.status==='FULL'"
+             [class.cancel]="match.status==='CANCELLED'"
+             [class.fin]="match.status==='FINISHED'">
+            {{ statusLabel(match.status) }}
+          </b>
+
+          <select class="select"
+                  *ngIf="canManage"
+                  [disabled]="saving"
+                  [ngModel]="match.status"
+                  (ngModelChange)="setStatus($event)">
+            <option value="OPEN">Abierto</option>
+            <option value="FULL">Completo</option>
+            <option value="CANCELLED">Cancelado</option>
+            <option value="FINISHED">Finalizado</option>
+          </select>
+
+          <span class="hint" *ngIf="!canManage">Solo el creador puede cambiar el estado.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>Jugadores</h2>
+    <div class="players">
+      <div class="p">
+        <span>Host</span>
+        <b>{{ match.players.host }} <i *ngIf="isMe(match.players.host)">(Tú)</i></b>
+      </div>
+      <div class="p">
+        <span>Pareja A1</span>
+        <b>{{ match.players.pairA1 || '—' }} <i *ngIf="isMe(match.players.pairA1)">(Tú)</i></b>
+      </div>
+      <div class="p">
+        <span>Pareja A2</span>
+        <b>{{ match.players.pairA2 || '—' }} <i *ngIf="isMe(match.players.pairA2)">(Tú)</i></b>
+      </div>
+      <div class="p">
+        <span>Rival B1</span>
+        <b>{{ match.players.pairB1 || '—' }} <i *ngIf="isMe(match.players.pairB1)">(Tú)</i></b>
+      </div>
+      <div class="p">
+        <span>Rival B2</span>
+        <b>{{ match.players.pairB2 || '—' }} <i *ngIf="isMe(match.players.pairB2)">(Tú)</i></b>
+      </div>
+    </div>
+
+    <div class="joinCard"
+         *ngIf="availableSlots().length > 0 && match.status !== 'CANCELLED' && match.status !== 'FINISHED'">
+      <h3>Unirse al partido</h3>
+      <p class="hint">Te apuntas con tu usuario actual.</p>
+
+      <div class="joinRow">
+        <input class="input" [(ngModel)]="joinName" placeholder="Tu nombre" />
+        <select class="select" [(ngModel)]="joinSlot">
+          <option *ngFor="let s of availableSlots()" [value]="s.key">{{ s.label }}</option>
+        </select>
+
+        <button class="btn" (click)="join()" [disabled]="saving">
+          {{ saving ? 'Guardando…' : 'Unirme' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>Notas</h2>
+    <p class="notes">{{ match.notes || 'Sin notas.' }}</p>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+  </div>
+</section>
+
+<ng-template #loadingTpl>
+  <section class="page">
+    <p class="hint">Cargando partido…</p>
+  </section>
+</ng-template>
+
+<ng-template #notFoundTpl>
+  <section class="page">
+    <div class="empty">
+      <h3>No existe ese partido</h3>
+      <p>Puede que lo hayan eliminado o el enlace no sea válido.</p>
+      <a class="ghost" routerLink="/matches">← Volver al listado</a>
+    </div>
+  </section>
+</ng-template>

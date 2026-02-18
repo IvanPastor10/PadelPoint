@@ -1,0 +1,26 @@
+<section class="page">
+  <div class="card">
+    <h1>Iniciar sesión</h1>
+    <p class="sub">Login simulado: escribe tu nombre (se guarda en localStorage).</p>
+
+    <div class="row">
+      <input class="input" [(ngModel)]="name" placeholder="Tu nombre" (keydown.enter)="submit()" />
+      <button class="btn" (click)="submit()">Entrar</button>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="divider"></div>
+
+    <h2>Acceso rápido</h2>
+    <p class="hint">Para probar rápido sin escribir.</p>
+
+    <div class="chips">
+      <button class="chip" *ngFor="let u of quick" (click)="pick(u)">{{ u }}</button>
+    </div>
+
+    <div class="footer">
+      <a class="ghost" routerLink="/matches">Ir al listado</a>
+    </div>
+  </div>
+</section>
